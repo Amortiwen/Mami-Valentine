@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mami 💕</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    h1 { color: #ff3d68; }
+    p { font-size: 18px; }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    #yesBtn {
+      background-color: #ff3d68;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .main-img {
+      width: 180px;
+      border-radius: 20px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_9f87c1b2a6.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Mamiiiiiiiiiiiiii 😘</h1>
+  <p>
+    I dont know if because Valentine is coming that why you tyna be all nice<br>
+    because i know you, you're actually a bully 😏
+  </p>
+  <h2>Will you be my Valentine?</h2>
+  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">No 🙃</button>
+
+  <!-- Cat picture on first page -->
+  <img src="images/cat.jpg" class="main-img" alt="Cute cat">
+</div>
+
+<script>
+  const music = document.getElementById("music");
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+  }
+
+  function yesClicked() {
+    music.play();
+    confetti();
+
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color:white;
+        text-align:center;
+        padding:20px;
+        font-family: Arial;
+      ">
+        <h1>WE DID IT 😭🏆💖</h1>
+
+        <img src="images/yes.jpg" style="
+          width:220px;
+          border-radius:20px;
+          margin:20px;
+        ">
+
+        <p style="font-size:22px;">
+          Last year by this time i was deep in you  😭💘💘💘
+        </p>
+
+        <button onclick="finalScreen()" style="
+          margin-top:20px;
+          padding:12px 25px;
+          border-radius:30px;
+          border:none;
+          font-size:16px;
+          cursor:pointer;
+        ">
+          One more thing 👀
+        </button>
+      </div>
+    `;
+  }
+
+  function finalScreen() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:white;
+        text-align:center;
+        font-family: Arial;
+        padding:20px;
+      ">
+        <img src="images/love.jpg" style="
+          width:260px;
+          margin-bottom:20px;
+        ">
+        <h2>I wanna eat you up, Mami 💕</h2>
+        <p>open up... </p>
+      </div>
+    `;
+  }
+
+  function confetti() {
+    for (let i = 0; i < 100; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  }
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 500);
+</script>
+
+</body>
+</html>
